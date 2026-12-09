@@ -11,13 +11,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1B2A4A">
-<title>Order Aryze for Pickup — Açaí Bowls, Poke &amp; Smoothies in Phoenix</title>
-<meta name="description" content="Order açaí bowls, fresh poke and smoothies for pickup at Aryze Eatery, Phoenix's healthy drive-thru at 1701 S Central Ave. Use code FRESH15 for 15% off.">
+<title>Order Aryze Phoenix — Breakfast Burritos &amp; Cold-Press Juice</title>
+<meta name="description" content="Fresh breakfast burritos, açaí bowls, poke, smoothies and cold-press juice at Aryze Eatery, Phoenix's healthy drive-thru. Code FRESH15 saves 15%.">
 <link rel="canonical" href="https://www.aryzeeatery.com/order">
 <link rel="icon" type="image/png" href="/assets/logos/monogram-a.png">
 <link rel="apple-touch-icon" href="/assets/logos/circle-badge.png">
-<meta property="og:title" content="Order Aryze for Pickup — Açaí Bowls, Poke &amp; Smoothies in Phoenix">
-<meta property="og:description" content="Fresh açaí bowls, poke and smoothies, ready for pickup. 1701 S Central Ave, Phoenix.">
+<meta property="og:title" content="Order Aryze Phoenix — Breakfast Burritos &amp; Cold-Press Juice">
+<meta property="og:description" content="Fresh breakfast burritos, açaí bowls, poke, smoothies and cold-press juice, ready for pickup. 1701 S Central Ave, Phoenix.">
 <meta property="og:image" content="/assets/logos/oval-badge-light.png">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,7 +79,7 @@ h1 em{font-style:italic;color:var(--teal-on);font-weight:500}
 .sub{font-size:16px;font-weight:500;color:var(--fg-muted);margin-bottom:24px}
 .btn-order{width:100%;max-width:440px;padding:22px 24px;font-size:17px;letter-spacing:1.8px}
 .promo{margin-top:16px;font-size:15px;font-weight:600}
-.promo strong{background:var(--gold);color:var(--navy);padding:2px 8px;font-weight:900;letter-spacing:1px}
+.promo strong{background:var(--gold);color:var(--navy);padding:2px 8px;font-weight:900;letter-spacing:1px;cursor:pointer}
 @media (min-width:780px){h1{font-size:78px}.sub{font-size:19px}.hero{padding:56px 0 64px}}
 
 /* DETAIL BLOCKS (square corners, no gradients) */
@@ -133,12 +133,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container">
       <span class="eyebrow"><span class="dot"></span>Healthy Drive-Thru · Phoenix, AZ</span>
       <h1>Order Aryze <em>for Pickup</em></h1>
-      <p class="sub">Fresh açaí, poke &amp; smoothies, ready fast.</p>
+      <p class="sub">Fresh breakfast burritos, açaí bowls, poke, smoothies and cold-press juice</p>
       <a class="btn btn-navy btn-order" href="https://order.spoton.com/so-aryze-eatery-27765/phoenix-az/BL-38A5-B0A5-4D01" target="_blank" rel="noopener">
         Order Now
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
-      <p class="promo">Use code <strong>FRESH15</strong> for 15% off any order.</p>
+      <p class="promo">Tap the code to copy it: use code <strong id="promo-code" role="button" tabindex="0" title="Tap to copy">FRESH15</strong> for 15% off any order.</p>
     </div>
   </section>
 
@@ -208,5 +208,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span>1701 S Central Ave · Phoenix, AZ 85004</span>
   </div>
 </footer>
+<script>
+(function () {
+  var code = document.getElementById('promo-code');
+  if (!code) return;
+  var timer;
+  function selectText() {
+    var range = document.createRange();
+    range.selectNodeContents(code);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  function copyCode() {
+    if (code.textContent === 'Copied!') return;
+    var done = function () {
+      code.textContent = 'Copied!';
+      clearTimeout(timer);
+      timer = setTimeout(function () { code.textContent = 'FRESH15'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('FRESH15').then(done, selectText);
+    } else {
+      selectText();
+    }
+  }
+  code.addEventListener('click', copyCode);
+  code.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyCode(); }
+  });
+})();
+</script>
 </body>
 </html>
